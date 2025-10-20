@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Eduardo — 18 Anos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --gold:#D4AF37;
+      --gold-light:#F4E4C1;
+      --navy:#0A1A3F;
+      --deep:#020515;
+      --silver:#E8E8E8;
+      --ease:cubic-bezier(.19,1,.22,1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:'Inter',sans-serif;background:var(--deep);color:var(--silver);overflow-x:hidden}
+
+    /* INTRO SEQUENCE */
+    .intro{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at center, #0a1a3f 0%, #020515 70%);display:flex;align-items:center;justify-content:center;transition:opacity 1s var(--ease), visibility 1s;overflow:hidden}
+    .intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+    .intro-content{text-align:center;position:relative;z-index:2}
+    .intro h1{font-family:'Playfair Display',serif;font-size:clamp(42px,8vw,96px);font-weight:900;background:linear-gradient(135deg,#D4AF37 0%,#F4E4C1 50%,#D4AF37 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:24px;letter-spacing:2px;animation:shimmer 3s infinite;background-size:200%}
+    @keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    .intro p{font-size:18px;opacity:.7;margin-bottom:40px;letter-spacing:1px}
+    .enter-btn{padding:18px 48px;background:linear-gradient(135deg,rgba(212,175,55,0.2),rgba(212,175,55,0.05));border:2px solid var(--gold);border-radius:50px;color:var(--gold);font-weight:600;font-size:16px;cursor:pointer;transition:all .4s var(--ease);letter-spacing:1px;text-transform:uppercase}
+    .enter-btn:hover{background:var(--gold);color:var(--navy);transform:translateY(-4px);box-shadow:0 20px 60px rgba(212,175,55,0.4)}
+
+    /* PARTICLES BACKGROUND */
+    .particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+    .particle{position:absolute;width:2px;height:2px;background:var(--gold);border-radius:50%;opacity:.3;animation:float 20s infinite}
+    @keyframes float{0%,100%{transform:translate(0,0)}25%{transform:translate(30px,-30px)}50%{transform:translate(-20px,-60px)}75%{transform:translate(40px,-40px)}}
+
+    /* MAIN CONTENT */
+    .main{min-height:100vh;opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--ease) .3s, transform 1.2s var(--ease) .3s;padding:60px 20px}
+    .main.show{opacity:1;transform:translateY(0)}
+
+    .hero{max-width:1400px;margin:0 auto 60px;text-align:center;position:relative}
+    .hero-title{font-family:'Playfair Display',serif;font-size:clamp(56px,10vw,140px);font-weight:900;background:linear-gradient(135deg,#D4AF37 0%,#F4E4C1 30%,#D4AF37 60%,#F4E4C1 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:20px;background-size:200% 200%;animation:gradientShift 4s ease infinite}
+    @keyframes gradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    .hero-sub{font-size:clamp(18px,3vw,28px);opacity:.8;letter-spacing:4px;text-transform:uppercase;font-weight:300}
+
+    /* COUNTDOWN */
+    .countdown-section{max-width:1200px;margin:0 auto 80px;padding:0 20px}
+    .countdown-title{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,48px);color:var(--gold);text-align:center;margin-bottom:40px;letter-spacing:2px}
+    .countdown{display:flex;justify-content:center;gap:clamp(16px,4vw,40px);flex-wrap:wrap}
+    .countdown-item{background:linear-gradient(135deg,rgba(10,26,63,0.8),rgba(2,5,21,0.9));border:2px solid rgba(212,175,55,0.3);border-radius:20px;padding:clamp(20px,4vw,40px);min-width:clamp(100px,20vw,140px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.1);backdrop-filter:blur(10px)}
+    .countdown-number{font-family:'Playfair Display',serif;font-size:clamp(48px,8vw,72px);font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:12px}
+    .countdown-label{font-size:clamp(12px,2vw,16px);text-transform:uppercase;letter-spacing:2px;opacity:.7}
+
+    /* 3D CARD CONTAINER */
+    .cards-wrapper{max-width:1600px;margin:0 auto 80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px;padding:0 20px}
+
+    .card-3d{perspective:1500px;height:460px}
+    .card-inner{position:relative;width:100%;height:100%;transition:transform .8s var(--ease);transform-style:preserve-3d}
+    .card-3d:hover .card-inner{transform:rotateY(2deg) rotateX(-2deg) translateZ(20px)}
+
+    .card-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:24px;padding:40px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+
+    .card-front{background:linear-gradient(135deg,rgba(10,26,63,0.9) 0%,rgba(2,5,21,0.95) 100%);border:1px solid rgba(212,175,55,0.3);box-shadow:0 30px 80px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.1)}
+
+    .card-icon{width:80px;height:80px;margin:0 auto 24px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:50%;display:grid;place-items:center;font-size:36px;box-shadow:0 10px 30px rgba(212,175,55,0.4)}
+
+    .card-title{font-family:'Playfair Display',serif;font-size:32px;color:var(--gold);margin-bottom:16px;text-align:center}
+    .card-text{opacity:.85;line-height:1.8;text-align:center;font-size:16px}
+
+    .detail-item{background:rgba(255,255,255,0.03);padding:16px 20px;border-radius:12px;margin:12px 0;border-left:3px solid var(--gold);backdrop-filter:blur(10px)}
+    .detail-label{font-size:12px;opacity:.6;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+    .detail-value{font-size:18px;font-weight:600;color:var(--gold-light)}
+
+    /* CTA BUTTONS SECTION */
+    .cta-section{max-width:1200px;margin:0 auto 80px;padding:0 20px}
+    .cta-title{font-family:'Playfair Display',serif;font-size:clamp(32px,6vw,56px);color:var(--gold);text-align:center;margin-bottom:48px;letter-spacing:2px}
+    .cta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,4vw,32px)}
+    .cta-btn{padding:clamp(32px,5vw,48px);background:linear-gradient(135deg,rgba(212,175,55,0.15),rgba(212,175,55,0.05));border:2px solid var(--gold);border-radius:24px;color:var(--gold);text-decoration:none;text-align:center;font-weight:600;transition:all .5s var(--ease);display:flex;flex-direction:column;align-items:center;gap:20px;font-size:clamp(16px,3vw,20px);box-shadow:0 20px 60px rgba(0,0,0,0.4);backdrop-filter:blur(10px)}
+    .cta-btn:hover{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);transform:translateY(-12px) scale(1.03);box-shadow:0 30px 80px rgba(212,175,55,0.6)}
+    .cta-icon{font-size:clamp(48px,8vw,64px);filter:drop-shadow(0 4px 8px rgba(0,0,0,0.3))}
+    .cta-label{font-family:'Playfair Display',serif;font-size:clamp(20px,4vw,28px);font-weight:700;letter-spacing:1px}
+    .cta-desc{font-size:clamp(13px,2.5vw,15px);opacity:.8;font-weight:400}
+
+    /* FLOATING ACTION BUTTONS */
+    .fab-container{position:fixed;bottom:40px;right:40px;display:flex;flex-direction:column;gap:16px;z-index:100}
+    .fab{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));border:none;color:var(--navy);font-size:24px;cursor:pointer;box-shadow:0 10px 30px rgba(212,175,55,0.5);transition:all .4s var(--ease);display:grid;place-items:center}
+    .fab:hover{transform:scale(1.15) rotate(10deg);box-shadow:0 15px 40px rgba(212,175,55,0.7)}
+
+    /* MUSIC VISUALIZER */
+    .visualizer{position:fixed;bottom:0;left:0;right:0;height:100px;z-index:1;pointer-events:none;opacity:.3;display:flex;align-items:flex-end;justify-content:center;gap:4px}
+    .bar{width:4px;background:linear-gradient(180deg,var(--gold),transparent);border-radius:4px 4px 0 0;animation:musicBar 1s ease-in-out infinite}
+    @keyframes musicBar{0%,100%{height:20px}50%{height:60px}}
+    .bar:nth-child(2){animation-delay:.1s}
+    .bar:nth-child(3){animation-delay:.2s}
+    .bar:nth-child(4){animation-delay:.15s}
+    .bar:nth-child(5){animation-delay:.25s}
+
+    @media(max-width:768px){
+      .cards-wrapper{grid-template-columns:1fr;padding:0 16px}
+      .fab-container{bottom:20px;right:20px}
+      .fab{width:56px;height:56px;font-size:20px}
+      .cta-grid{grid-template-columns:1fr}
+      .countdown{gap:12px}
+      .countdown-item{min-width:90px;padding:20px 16px}
+    }
+
+    .glitch{position:relative}
+    .glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;background:transparent}
+    .glitch::before{animation:glitch1 2.5s infinite;color:rgba(212,175,55,0.8);z-index:-1}
+    .glitch::after{animation:glitch2 2.5s infinite;color:rgba(244,228,193,0.8);z-index:-2}
+    @keyframes glitch1{0%,100%{transform:translate(0)}20%{transform:translate(-2px,2px)}40%{transform:translate(2px,-2px)}60%{transform:translate(-2px,-2px)}80%{transform:translate(2px,2px)}}
+    @keyframes glitch2{0%,100%{transform:translate(0)}20%{transform:translate(2px,-2px)}40%{transform:translate(-2px,2px)}60%{transform:translate(2px,2px)}80%{transform:translate(-2px,-2px)}}
+  </style>
+</head>
+<body>
+
+<!-- INTRO SCREEN -->
+<div class="intro" id="intro">
+  <div class="intro-content">
+    <h1 class="glitch" data-text="EDUARDO">EDUARDO</h1>
+    <p>Você está prestes a entrar em uma experiência única</p>
+    <button class="enter-btn" id="enterBtn">ENTRAR NA CELEBRAÇÃO</button>
+  </div>
+</div>
+
+<!-- PARTICLES -->
+<div class="particles" id="particles"></div>
+
+<!-- MUSIC VISUALIZER -->
+<div class="visualizer" id="visualizer">
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main" id="main">
+  <div class="hero">
+    <h1 class="hero-title">18 ANOS</h1>
+    <p class="hero-sub">Uma nova era começa</p>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-section">
+    <h2 class="countdown-title">Contagem Regressiva</h2>
+    <div class="countdown">
+      <div class="countdown-item">
+        <div class="countdown-number" id="days">00</div>
+        <div class="countdown-label">Dias</div>
+      </div>
+      <div class="countdown-item">
+        <div class="countdown-number" id="hours">00</div>
+        <div class="countdown-label">Horas</div>
+      </div>
+      <div class="countdown-item">
+        <div class="countdown-number" id="minutes">00</div>
+        <div class="countdown-label">Minutos</div>
+      </div>
+      <div class="countdown-item">
+        <div class="countdown-number" id="seconds">00</div>
+        <div class="countdown-label">Segundos</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="cta-section">
+    <h2 class="cta-title">Reserve sua Presença</h2>
+    <div class="cta-grid">
+      <a href="https://wa.me/5571984226222?text=S%C3%93%20CONFIRMANDO%20A%20MINHA%20PRESEN%C3%87A%20NA%20FESTA%20DOS%2018%20ANOS%20DO%20EDUARDO!" target="_blank" class="cta-btn">
+        <span class="cta-icon">💬</span>
+        <span class="cta-label">Confirmar via WhatsApp</span>
+        <span class="cta-desc">Envie sua confirmação agora</span>
+      </a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Escola+Miss%C3%A3o+Batista+Rua+Ananias+Requi%C3%A3o+Saubara+BA" target="_blank" class="cta-btn">
+        <span class="cta-icon">📍</span>
+        <span class="cta-label">Ver Localização</span>
+        <span class="cta-desc">Abrir no Google Maps</span>
+      </a>
+      <a href="https://www.google.com/calendar/render?action=TEMPLATE&text=Eduardo+18+Anos&dates=20251220T230000Z/20251221T030000Z&details=Celebra%C3%A7%C3%A3o+de+18+anos+do+Eduardo&location=Escola+Miss%C3%A3o+Batista,+Rua+Ananias+Requi%C3%A3o,+Saubara+-+BA" target="_blank" class="cta-btn">
+        <span class="cta-icon">📅</span>
+        <span class="cta-label">Salvar no Calendário</span>
+        <span class="cta-desc">Adicione ao Google Calendar</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- INFO CARDS -->
+  <div class="cards-wrapper">
+    <!-- CARD 1: EVENT INFO -->
+    <div class="card-3d">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div>
+            <div class="card-icon">📅</div>
+            <h3 class="card-title">Quando & Onde</h3>
+          </div>
+          <div>
+            <div class="detail-item">
+              <div class="detail-label">Data</div>
+              <div class="detail-value">20 de Dezembro, 2025</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Horário</div>
+              <div class="detail-value">20:00h</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Local</div>
+              <div class="detail-value">Escola Missão Batista<br><small style="opacity:.7">Rua Ananias Requião, Saubara - BA</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: DRESS CODE -->
+    <div class="card-3d">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div>
+            <div class="card-icon">👔</div>
+            <h3 class="card-title">Dress Code</h3>
+            <p class="card-text">Vista-se para impressionar. Esta será uma noite de elegância e sofisticação.</p>
+          </div>
+          <div>
+            <div class="detail-item">
+              <div class="detail-label">Código de Vestimenta</div>
+              <div class="detail-value">Traje Moderno / Formal</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Sugestões</div>
+              <div class="detail-value" style="font-size:16px">Terno, vestido elegante, cores escuras ou metálicas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING ACTIONS -->
+<div class="fab-container">
+  <button class="fab" id="musicBtn" title="Música">🎵</button>
+  <button class="fab" id="shareBtn" title="Compartilhar">↗</button>
+</div>
+
+<audio id="bgAudio" loop>
+  <source src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" type="audio/mpeg">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const intro = document.getElementById('intro');
+const enterBtn = document.getElementById('enterBtn');
+const main = document.getElementById('main');
+const particles = document.getElementById('particles');
+const musicBtn = document.getElementById('musicBtn');
+const shareBtn = document.getElementById('shareBtn');
+const audio = document.getElementById('bgAudio');
+const visualizer = document.getElementById('visualizer');
+
+// Create particles
+for(let i=0;i<50;i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random()*100 + '%';
+  p.style.top = Math.random()*100 + '%';
+  p.style.animationDelay = Math.random()*20 + 's';
+  p.style.animationDuration = (15 + Math.random()*10) + 's';
+  particles.appendChild(p);
+}
+
+// Enter experience
+enterBtn.addEventListener('click', ()=>{
+  intro.classList.add('hide');
+  setTimeout(()=>{
+    main.classList.add('show');
+  }, 400);
+});
+
+// Countdown
+const eventDate = new Date('2025-12-20T20:00:00').getTime();
+
+function updateCountdown(){
+  const now = new Date().getTime();
+  const distance = eventDate - now;
+  
+  if(distance < 0){
+    document.getElementById('days').textContent = '00';
+    document.getElementById('hours').textContent = '00';
+    document.getElementById('minutes').textContent = '00';
+    document.getElementById('seconds').textContent = '00';
+    return;
+  }
+  
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  
+  document.getElementById('days').textContent = String(days).padStart(2, '0');
+  document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+  document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Music toggle
+let playing = false;
+musicBtn.addEventListener('click', ()=>{
+  if(playing){
+    audio.pause();
+    musicBtn.textContent = '🎵';
+    visualizer.style.opacity = '0';
+  } else {
+    audio.play().catch(()=>{});
+    musicBtn.textContent = '🔇';
+    visualizer.style.opacity = '.3';
+  }
+  playing = !playing;
+});
+
+// Share
+shareBtn.addEventListener('click', async ()=>{
+  if(navigator.share){
+    try{
+      await navigator.share({
+        title: 'Eduardo — 18 Anos',
+        text: 'Você está convidado para celebrar comigo! 🎉',
+        url: window.location.href
+      });
+    }catch(e){}
+  } else {
+    alert('Link copiado! Cole e compartilhe com seus amigos.');
+  }
+});
+
+// Parallax effect on cards
+document.querySelectorAll('.card-3d').forEach(card=>{
+  card.addEventListener('mousemove', (e)=>{
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = (y - centerY) / 20;
+    const rotateY = (centerX - x) / 20;
+    
+    card.querySelector('.card-inner').style.transform = 
+      `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(20px)`;
+  });
+  
+  card.addEventListener('mouseleave', ()=>{
+    card.querySelector('.card-inner').style.transform = '';
+  });
+});
+</script>
+
+</body>
+</html>
